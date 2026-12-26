@@ -61,7 +61,7 @@ We registered this test as a **record, not a verdict**, so we do not claim a GPQ
 
 We replaced only the **non-expert** tensors of F2 with the public file's bytes and kept our experts. The gap closed: 98.5% of it on other-model text and 108.6% on human text. So for F2 we have no evidence that our expert encoder is the weak part. We have not run this test on L-2.0. The swapped file is slightly worse than F2 on R-written development text (+0.0037). It is a diagnostic, not a release candidate.
 
-A new file, F3, re-encodes those non-expert tensors from the original weights. It is being scored now, and there are no results yet. Part of the public file's advantage may not be reproducible from our copy of the original weights, so F3 may not close the whole gap.
+**We tried to fix this and failed.** We re-encoded those non-expert tensors from our copy of the original weights, with importance data from a broader text mix (F3, three variants). None was better than F2 on either group: +0.0024 to +0.0038 on other-model text and +0.0007 to +0.0021 on human text, where lower is better. By our pre-registered stop rule, no variant was chosen and the final test texts were not opened. We had predicted that 20–45% of the human-text gap would close. For one group of tensors, the public bytes helped a lot while our own encoding in the same format did not, so the difference is in the values and not in the format. We have not separated the two remaining explanations: the public importance data, or source weights that differ from our copy. F2 remains our main file.
 
 ### Method, in outline
 
