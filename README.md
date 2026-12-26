@@ -72,12 +72,21 @@ We replaced only the **non-expert** tensors of F2 with the public file's bytes a
 
 ### Inference engine
 
-Our llama.cpp fork runs the new formats at their real size. On one V100, F2 reads a 512-token prompt at about 2,250–2,390 tokens/s and generates at about 75–76 tokens/s (llama-bench). We have no reliable speed comparison with the public file yet, because memory was short during its runs and the values were unstable.
+Our llama.cpp fork runs the new formats at their real size. On one V100, F2 reads a 512-token prompt at about 2,250–2,390 tokens/s and generates at about 75–76 tokens/s (llama-bench).
+
+On one P40, with both files run in the same build, F2 is about as fast as the public file (three rounds, after one discarded warm-up round):
+
+| One P40, tokens/s | F2 | UD-IQ2_XXS |
+|---|---|---|
+| Reading a 512-token prompt | 950 | 931–949 |
+| Generating 128 tokens | 43.7–43.8 | 43.1–43.3 |
+
+We have no reliable comparison on the V100 yet, because memory was short during the public file's runs there and the values were unstable.
 
 | Backend | Status |
 |---|---|
 | CUDA on V100 | kernel tests pass, real model runs |
-| CUDA on P40 | an earlier build passes the tests and runs the real model; the current build is not yet retested |
+| CUDA on P40 | kernel tests pass, real model runs; F2 scores on 80 development texts match the test build (−0.0001 nats on average, within our ±0.001 limit) |
 | Metal (M5 Max), Vulkan (on the V100) | kernel tests pass |
 | x86 CPU (AVX2) | kernel tests passed before the latest merge |
 | Newer NVIDIA generations and AMD RDNA | kernel paths checked only by emulation on the V100 or by compiling; **never run on a real card** |
